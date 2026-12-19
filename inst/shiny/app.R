@@ -412,7 +412,8 @@ server <- function(input, output, session) {
 
   output$mapa <- renderLeaflet({
     leaflet(options = leafletOptions(minZoom = 4)) |>
-      addProviderTiles(providers$CartoDB.Positron) |>
+      addProviderTiles(providers$Esri.WorldGrayCanvas,
+                       options = providerTileOptions(maxZoom = 16)) |>
       setView(lng = -102, lat = 23.8, zoom = 5)
   })
 
