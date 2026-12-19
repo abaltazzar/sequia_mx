@@ -23,3 +23,8 @@ test_that("rachas no se traslapan", {
   expect_true(all(r$fin >= r$inicio))
   expect_true(all(r$duracion_dias > 0))
 })
+
+test_that("el catalogo conserva la superficie", {
+  expect_true("area_km2" %in% names(catalogo_municipios))
+  expect_false(anyNA(catalogo_municipios$area_km2))
+})

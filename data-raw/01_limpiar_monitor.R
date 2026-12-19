@@ -66,6 +66,21 @@ catalogo_municipios <- raw |>
 
 stopifnot(!any(duplicated(catalogo_municipios$cvegeo)))
 
+# Conservar area_km2 del catalogo previo (la calcula 03_geometria_mgn.R).
+# Sin esto, una corrida parcial (p. ej. GitHub Actions, que no tiene el MGN)
+# publicaria un catalogo sin superficie y romperia la app.
+if (file.exists("data/catalogo_municipios.rda")) {
+  previo <- new.env()
+  load("data/catalogo_municipios.rda", envir = previo)
+  if ("area_km2" %in% names(previo$catalogo_municipios)) {
+    catalogo_municipios <- dplyr::left_join(
+      catalogo_municipios,
+      previo$catalogo_municipios[, c("cvegeo", "area_km2")],
+      by = "cvegeo"
+    )
+  }
+}
+
 # ---- Registros de sequía en formato largo ----------------------------------
 # readxl convierte los encabezados de fecha a texto: "2003-01-31" o, en algunas
 # versiones, el serial de Excel ("37652"). Esta función acepta ambos.
